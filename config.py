@@ -2,25 +2,35 @@
 import torch
 
 class Config:
-    # Model parameters
-    INPUT_DIM = (1, 160, 160)  # (channels, height, width)
+    # Model parameters (Paper exact)
+    INPUT_DIM = (1, 160, 160)
     LATENT_DIM = 512
-    BATCH_SIZE = 8
-    EPOCHS = 400
+    EPOCHS = 100  # Dataset-specific
     
-    # Training parameters
+    # Training parameters  
     LEARNING_RATE = 1e-4
-    BETA1 = 0.5
-    BETA2 = 0.999
+    BETA1 = 0.5      # Adam default
+    BETA2 = 0.999    # Adam default
+    BATCH_SIZE = 8   # Reasonable default
     
-    # Loss weights
-    LAMBDA_1 = 0.6  # L1 loss weight
-    LAMBDA_2 = 0.4  # L2 loss weight
-    BETA = 1.0      # KL divergence weight
+    # Loss weights (Paper Eq. 6)
+    LAMBDA_1 = 0.6   # Paper exact
+    LAMBDA_2 = 0.4   # Paper exact  
+    BETA = 1.0       # Paper optimal
     
-    # Noise parameters
-    NOISE_STD = 1.0
-    NOISE_MEAN = 0.0
+    # Noise parameters (Paper Table 7)
+    NOISE_STD = 1.0  # Paper optimal
+    NOISE_MEAN = 0.0 # Paper exact
+    
+    # Architecture (Paper Section 4.2)
+    DILATION_FACTOR = 2  # Paper exact
+    STRIDE = 1           # ⚠️ FIX: Paper uses stride=1, not 2
+    KERNEL_SIZE = 5      # Paper exact
+    
+    # Batch normalization (Paper Section 5.4) 
+    BN_EPSILON = 1e-6    # Paper exact: 10^-6
+    BN_MOMENTUM = 0.9    # Paper exact: decay=0.9
+
     
     # Device
     DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
