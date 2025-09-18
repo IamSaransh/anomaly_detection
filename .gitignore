@@ -1,0 +1,6 @@
+__pycache__
+checkpoints
+data
+experiments
+preprocessed_data
+UCSD_Anomaly_Dataset.tar.gz
